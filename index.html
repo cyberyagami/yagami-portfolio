@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yagami Litgh | Cinematic Light Portfolio</title>
+<meta name="description" content="Premium light theme portfolio for Yagami Litgh - Data Science Student & Web Developer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F5F5;
+    --bg-light: #FAFAFA;
+    --card: #FFFFFF;
+    --card-hover: #FFFFFF;
+    --ruby: #D32F2F;
+    --ruby-glow: rgba(211, 47, 47, 0.35);
+    --ruby-soft: rgba(211, 47, 47, 0.15);
+    --text-charcoal: #2D2D2D;
+    --text-secondary: #666666;
+    --glass: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(211, 47, 47, 0.2);
+    --radius: 8px;
+    --shadow-card: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-soft: 0 10px 30px rgba(211, 47, 47, 0.15);
+    --shadow-glow: 0 0 25px rgba(211, 47, 47, 0.4);
+    --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --font-heading: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  *:focus-visible { outline: 2px solid var(--ruby); outline-offset: 4px; }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-charcoal);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* ===== BACKGROUND BLOBS (subtle) ===== */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.12;
+    z-index: -1;
+    animation: floatBlob 24s ease-in-out infinite;
+  }
+  .blob-1 { top: 10%; left: 10%; width: 600px; height: 600px; background: var(--ruby); animation-delay: 0s; }
+  .blob-2 { bottom: 15%; right: 10%; width: 700px; height: 700px; background: #B71C1C; animation-delay: -6s; }
+  .blob-3 { top: 40%; left: 50%; width: 500px; height: 500px; background: #C62828; animation-delay: -12s; }
+
+  @keyframes floatBlob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -60px) scale(1.15); }
+    66% { transform: translate(-30px, 50px) scale(0.9); }
+  }
+
+  /* ===== PARALLAX LAYER ===== */
+  .parallax { transform: translateY(var(--y, 0)); will-change: transform; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+    padding: 1.1rem 5%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex; justify-content: space-between; align-items: center;
+    transition: var(--transition);
+  }
+  nav .logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 2.5vw, 2rem);
+    color: var(--text-charcoal);
+    text-decoration: none;
+    letter-spacing: -0.03em;
+  }
+  nav .logo span { color: var(--ruby); text-shadow: 0 0 12px var(--ruby-glow); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    color: var(--text-charcoal);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    transition: var(--transition);
+  }
+  .nav-links a:hover { color: var(--ruby); }
+  .btn-email {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    background: var(--ruby);
+    color: var(--card);
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    box-shadow: var(--shadow-soft);
+    letter-spacing: -0.02em;
+  }
+  .btn-email:hover {
+    background: #B71C1C;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 160px 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-wrap {
+    position: relative;
+    margin-bottom: 2rem;
+    animation: floatProfile 6s ease-in-out infinite;
+  }
+  .profile-img {
+    width: clamp(220px, 28vw, 360px);
+    height: clamp(220px, 28vw, 360px);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--card);
+    box-shadow: var(--shadow-soft);
+    background: var(--card);
+  }
+  @keyframes floatProfile {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+  .badge {
+    position: absolute;
+    bottom: -14px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.45rem 1.1rem;
+    background: var(--card);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--text-charcoal);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-card);
+  }
+  .badge .dot {
+    width: 8px; height: 8px;
+    background: var(--ruby);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--ruby-glow);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--ruby-glow); }
+    50% { opacity: 0.6; box-shadow: 0 0 18px var(--ruby-glow); }
+  }
+  .hero-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(4rem, 8vw, 6rem);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.03em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .hero-name .white {
+    color: #FFFFFF;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .hero-name .red {
+    color: var(--ruby);
+    text-shadow: 0 0 14px var(--ruby-glow), 0 0 24px rgba(211, 47, 47, 0.25);
+  }
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .hero-tagline {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    font-weight: 400;
+  }
+  .hero-cta {
+    padding: 1rem 2.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    background: var(--ruby);
+    color: var(--card);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transition);
+    box-shadow: var(--shadow-soft);
+  }
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    background: #B71C1C;
+    box-shadow: var(--shadow-glow);
+  }
+  .section-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-charcoal);
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: -0.03em;
+  }
+  .section-title span { color: var(--ruby); }
+
+  /* ===== ABOUT ===== */
+  .about {
+    padding: 5rem 5%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .about-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius);
+    padding: 3rem 2rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-card);
+  }
+  .about-card:hover {
+    border-color: var(--ruby);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* ===== SERVICES ===== */
+  .services {
+    padding: 5rem 5%;
+    background: var(--bg-light);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .service-card:hover {
+    transform: translateY(-8px) rotateX(4deg) rotateY(2deg);
+    border-color: var(--ruby);
+    box-shadow: 0 16px 40px rgba(211, 47, 47, 0.18);
+  }
+  .service-card svg { width: 48px; height: 48px; stroke: var(--ruby); fill: none; margin-bottom: 1.25rem; display: block; }
+  .service-card h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--text-charcoal); letter-spacing: -0.02em; }
+  .service-card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+  /* ===== OUR WORK ===== */
+  .work {
+    padding: 5rem 5%;
+  }
+  .browser-mockup {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  }
+  .browser-header {
+    display: flex; align-items: center; padding: 0.75rem 1rem;
+    background: #F0F0F0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .traffic-lights { display: flex; gap: 0.5rem; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.red { background: #FF5F56; box-shadow: 0 0 8px rgba(255,95,86,0.5); }
+  .dot.yellow { background: #FFBD2E; }
+  .dot.green { background: #27C93F; }
+  .carousel-wrap { position: relative; height: 300px; overflow: hidden; background: var(--bg); }
+  .carousel-track {
+    display: flex; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    height: 100%;
+  }
+  .carousel-slide {
+    flex: 0 0 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    scroll-snap-align: start;
+  }
+  .carousel-slide img {
+    max-width: 85%; max-height: 85%; object-fit: cover; border-radius: var(--radius);
+    opacity: 0.92; transition: var(--transition);
+  }
+  .carousel-slide:hover img { opacity: 1; transform: scale(1.05); }
+  .carousel-nav {
+    display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem;
+  }
+  .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: #CACACA; border: none; cursor: pointer; transition: var(--transition); }
+  .carousel-dot.active { background: var(--ruby); box-shadow: 0 0 10px var(--ruby-glow); }
+  .work-cta { text-align: center; margin-top: 2rem; }
+  .btn-glow {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    background: var(--ruby);
+    color: var(--card);
+    border: none;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: var(--shadow-soft);
+    letter-spacing: -0.02em;
+  }
+  .btn-glow:hover { background: #B71C1C; color: var(--card); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+
+  /* ===== HOW I WORK ===== */
+  .workflow {
+    padding: 5rem 5%;
+    background: var(--bg-light);
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .step-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    box-shadow: var(--shadow-card);
+  }
+  .step-card:hover { border-color: var(--ruby); transform: translateY(-5px); box-shadow: var(--shadow-glow); }
+  .step-number {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 30px; height: 30px; background: var(--ruby);
+    color: var(--card); border-radius: 50%;
+    font-family: var(--font-heading); font-size: 1.2rem; display: flex;
+    align-items: center; justify-content: center; box-shadow: var(--shadow-soft);
+  }
+  .step-card h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; margin: 1rem 0 0.5rem; color: var(--text-charcoal); letter-spacing: -0.02em; }
+  .step-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    padding: 6rem 5%;
+    text-align: center;
+    position: relative;
+  }
+  .contact h2 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 1.5rem; color: var(--text-charcoal); letter-spacing: -0.03em; }
+  .contact p { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2.5rem; }
+  .btn-email-big {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    padding: 1.25rem 3rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: var(--ruby);
+    color: var(--card);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: var(--shadow-soft);
+    letter-spacing: -0.02em;
+  }
+  .btn-email-big:hover {
+    transform: translateY(-4px);
+    background: #B71C1C;
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 3rem 5%;
+    background: #EEEEEE;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+  footer .social { margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; }
+  footer .social a { color: var(--text-secondary); text-decoration: none; transition: var(--transition); }
+  footer .social a:hover { color: var(--ruby); }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-name { font-size: clamp(3rem, 10vw, 4.5rem); }
+    .section-title { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+    .carousel-wrap { height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <nav>
+    <a href="#" class="logo">Yagami <span>Litgh</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:islamsensi777@gmail.com" class="btn-email">Email Me</a>
+    </div>
+  </nav>
+
+  <section class="hero reveal reveal-delay-1" id="hero">
+    <div class="profile-wrap">
+      <img src="profile-img/profile.jpg" alt="Profile picture of Light Yagami" class="profile-img">
+      <div class="badge"><div class="dot"></div>Available for work</div>
+    </div>
+    <h1 class="hero-name"><span class="white">Yagami</span> <span class="red">Litgh</span></h1>
+    <div class="hero-subtitle">Data Science Student @ USTHB &amp; Web Developer</div>
+    <div class="hero-tagline">Building premium, light-themed experiences that convert.</div>
+    <a href="mailto:islamsensi777@gmail.com" class="hero-cta">Email Me</a>
+  </section>
+
+  <section class="about reveal reveal-delay-2" id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-card">
+      <p>I'm a Data Science student at USTHB and a passionate web developer focused on high-converting portfolios and landing pages. I blend clean minimalism with premium UI/UX to create websites that leave a lasting impression.</p>
+    </div>
+  </section>
+
+  <section class="services reveal reveal-delay-3" id="services">
+    <h2 class="section-title">My <span>Services</span></h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <h3>Portfolio Websites</h3>
+        <p>Clean, light-themed portfolio sites built to showcase your work with impact.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8v8H8z"/></svg>
+        <h3>Landing Pages</h3>
+        <p>High-converting landing pages with vibrant Ruby Red accents and bold typography.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 13V7l5 3 5-3v6"/></svg>
+        <h3>Responsive &amp; SEO</h3>
+        <p>Mobile-first responsive design optimized for search engines and performance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work reveal reveal-delay-1" id="work">
+    <h2 class="section-title">Our <span>Work</span></h2>
+    <div class="browser-mockup">
+      <div class="browser-header">
+        <div class="traffic-lights">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+      </div>
+      <div class="carousel-wrap">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide"><img src="project-shots/Screenshot 2026-12-05 113417.png" alt="LinearMath screenshot 1" loading="lazy"></div>
+          <div class="carousel-slide"><img src="project-shots/Screenshot 2026-12-05 113535.png" alt="LinearMath screenshot 2" loading="lazy"></div>
+          <div class="carousel-slide"><img src="project-shots/Screenshot 2026-12-05 113617.png" alt="LinearMath screenshot 3" loading="lazy"></div>
+          <div class="carousel-slide"><img src="project-shots/Screenshot 2026-12-05 113659.png" alt="LinearMath screenshot 4" loading="lazy"></div>
+          <div class="carousel-slide"><img src="project-shots/Screenshot 2026-12-05 113728.png" alt="LinearMath screenshot 5" loading="lazy"></div>
+          <div class="carousel-slide"><img src="project-shots/Screenshot 2026-12-05 113802.png" alt="LinearMath screenshot 6" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="carousel-nav" id="carouselNav"></div>
+    </div>
+    <div class="work-cta">
+      <a href="https://linearmath.vercel.app/#hero" class="btn-glow" target="_blank" rel="noopener">View Live Site</a>
+    </div>
+  </section>
+
+  <section class="workflow reveal reveal-delay-2" id="process">
+    <h2 class="section-title">How I <span>Work</span></h2>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number">1</div>
+        <h3>Contact</h3>
+        <p>Reach out and share your vision and goals.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-number">2</div>
+        <h3>Design</h3>
+        <p>Crafting a clean light-mode concept tailored to you.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number">3</div>
+        <h3>Develop</h3>
+        <p>Building responsive, high-performance code.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">4</div>
+        <h3>Deliver</h3>
+        <p>Launching a premium product that converts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact reveal reveal-delay-3" id="contact">
+    <h2>Let's <span>Work Together</span></h2>
+    <p>Ready to elevate your brand with a clean, light-themed portfolio?</p>
+    <a href="mailto:islamsensi777@gmail.com" class="btn-email-big">Email Me</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Yagami Litgh. All rights reserved.</p>
+    <div class="social">
+      <a href="#" aria-label="GitHub">GitHub</a>
+      <a href="#" aria-label="LinkedIn">LinkedIn</a>
+      <a href="#" aria-label="Twitter">Twitter</a>
+    </div>
+  </footer>
+
+<script>
+  (function() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -60px 0px' };
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach((el) => {
+      if (!prefersReducedMotion) revealObserver.observe(el);
+      else el.classList.add('active');
+    });
+
+    const track = document.getElementById('carouselTrack');
+    const nav = document.getElementById('carouselNav');
+    const slides = document.querySelectorAll('.carousel-slide');
+    let currentIndex = 0;
+    let intervalId = null;
+
+    function buildNav() {
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+        dot.addEventListener('click', () => goToSlide(i));
+        nav.appendChild(dot);
+      });
+    }
+
+    function updateDots() {
+      document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      currentIndex = index;
+      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+      updateDots();
+      resetInterval();
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+
+    function resetInterval() {
+      if (intervalId) clearInterval(intervalId);
+      if (!prefersReducedMotion) {
+        intervalId = setInterval(nextSlide, 3500);
+      }
+    }
+
+    buildNav();
+    resetInterval();
+
+    track.addEventListener('mouseenter', () => { if (intervalId) clearInterval(intervalId); });
+    track.addEventListener('mouseleave', resetInterval);
+
+    document.querySelectorAll('.service-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+        card.style.transform = 'perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-8px)';
+        card.style.transition = 'transform 0.1s ease';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'var(--transition)';
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      if (prefersReducedMotion) return;
+      const scrollY = window.scrollY;
+      document.querySelectorAll('.blob').forEach((blob, i) => {
+        const speed = (i + 1) * 0.04;
+        blob.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
